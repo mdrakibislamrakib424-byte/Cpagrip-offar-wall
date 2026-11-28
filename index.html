@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CPAGrip Offers</title>
+<style>
+  :root{--fg:#fff;--sub:rgba(255,255,255,.8);--box:rgba(8,12,60,.55);--bd:rgba(120,140,255,.25);--sp:rgba(255,255,255,.2);--spt:#7c9cff;--err:#ffd0d0}
+  html[data-theme="light"]{--fg:#0f1b4d;--sub:rgba(15,27,77,.78);--box:rgba(255,255,255,.75);--bd:rgba(60,90,200,.22);--sp:rgba(15,27,77,.15);--spt:#2f5bff;--err:#b42318}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{background:#02032a url('cpagrip-bg.webp') center/cover no-repeat fixed;color:var(--fg);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Bengali","Noto Sans Arabic",sans-serif}
+  html[data-theme="light"] body{background:linear-gradient(160deg,#f4f7ff 0%,#dfe8ff 55%,#e9e2ff 100%) fixed}
+  .wrap{max-width:560px;margin:0 auto;padding:22px 14px 40px;text-align:center}
+  .ttl{font-size:22px;font-weight:800;margin:6px 0 4px}
+  .sub{font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:16px}
+  .box{background:var(--box);border:1px solid var(--bd);border-radius:18px;padding:18px 16px;
+       backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .spin{width:34px;height:34px;border:4px solid var(--sp);border-top-color:var(--spt);border-radius:50%;margin:6px auto 12px;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .err{color:var(--err)}
+  .note{font-size:12px;color:var(--sub);margin-top:14px;line-height:1.7}
+  [hidden]{display:none!important}
+
+  /* ── CPAGrip অফারের প্যানেল: হালকা ব্যাকগ্রাউন্ড (লেখা সবসময় পড়া যায়) + ছোট করা ── */
+  #cpaBox{background:rgba(255,255,255,.95);border-radius:16px;overflow:hidden;margin:0 0 14px;
+          zoom:.78;text-align:left;color:#111}
+  #cpaBox img{max-width:100%}
+  #cpaBox.pre{position:absolute;left:-9999px;top:0;width:calc(100% - 28px);max-width:532px;visibility:hidden}
+
+  /* ── অফার না থাকলে দুটো কার্ড ── */
+  .fbT{font-size:16px;font-weight:800;margin:4px 0 4px}
+  .fbS{font-size:12.5px;color:var(--sub);line-height:1.7;margin-bottom:12px}
+  #fb{margin-top:4px;display:flex;justify-content:center;gap:12px}
+  .fcard{position:relative;display:flex;align-items:flex-end;width:136px;aspect-ratio:3/2;height:auto;flex:0 0 auto;border:0;padding:0;margin:0;
+         border-radius:14px;overflow:hidden;cursor:pointer;color:#fff;text-align:start;
+         background:linear-gradient(135deg,#2f5bff,#7b3cff);background-size:cover;background-position:center;
+         box-shadow:0 6px 16px rgba(30,40,160,.32);-webkit-tap-highlight-color:transparent}
+  .fcard:nth-of-type(2){background:linear-gradient(135deg,#0ea5a4,#2f5bff)}
+  .fcard:active{transform:scale(.985)}
+  .fcard .fl{position:relative;z-index:1;padding:8px 10px;font-size:12px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .fcard .fl small{display:block;font-size:10px;font-weight:600;opacity:.9;margin-top:1px}
+  .fcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45))}
+
+  /* ── বিজ্ঞাপন (Adsterra) ── */
+  .ads{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .ads iframe{border:0;max-width:100%;overflow:hidden;background:transparent}
+  .adlab{font-size:10px;letter-spacing:.8px;opacity:.55;text-transform:uppercase;margin-bottom:-6px}
+</style>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   ⚙️  কনফিগ — শুধু এই অংশে নিজের কোড/লিংক বসাবে। খালি ('' বা []) থাকলে সেই অংশ লুকানো থাকবে।
+   ═══════════════════════════════════════════════════════════════════ */
+var CFG = {
+  // অফার না এলে কতক্ষণ (মিলিসেকেন্ড) পর 'লোড হচ্ছে' বার্তা সরবে (10000 = ১০ সেকেন্ড)
+  waitMs: 10000,
+
+  // ① Adsterra SMARTLINK — কার্ডে প্রতিবার চাপলে নতুন ট্যাবে খোলে (যতবার চাপ ততবার)
+  //    দুটো কার্ডে একই লিংক দিতে পারো, বা আলাদা। ছবি: ad-box-1.png / ad-box-2.png (মাপ 600×400, অনুপাত 3:2)
+  smartlink1: 'https://asiafilm.org/4/a0c9d2838ffcc43f8b2bbac95831bdad',
+  smartlink2: 'https://arwf.org/4/daeb6a70ef4099e9c9945ef0794db182',
+
+  // ② POPUNDER — script-এর src (Adsterra থেকে পাওয়া)। পেজে ঢুকে প্রথম ক্লিকে একবার চলে।
+  //    কতবার দেখাবে তার সীমা Adsterra ড্যাশবোর্ডে (frequency cap) ঠিক করো — ১ বার রাখো।
+  popunderSrc: 'https://afders.org/1/d257943472c016fba01e0616191ce293',
+  popunderCooldownMin: 20,   // একবার popunder এলে এত মিনিট আর আসবে না (পরে আবার ঢুকলে ২০ মিনিট পর একবার)
+
+  // ③ SOCIAL BAR — script-এর src
+  socialBarSrc: 'https://bicea.org/14/80203fb607ba8437a7f7f27fed95d631',
+
+  // ④ NATIVE BANNER — script-এর src আর container-এর id (Adsterra কোডে দুটোই থাকে)
+  nativeSrc: 'https://bicea.org/21/7b2b24bb4d8cc2cd0aa3a0137a35f49a',
+  nativeId:  'container-7b2b24bb4d8cc2cd0aa3a0137a35f49a',
+
+  // ⑤ BANNER — যতগুলো আছে সবগুলো দাও: key, width, height, আর invoke.js-এর পুরো লিংক (src)
+  //    উদাহরণ: {w:320, h:50,  src:'https://www.highperformanceformat.com/XXXX/invoke.js', key:'XXXX'}
+  banners: [
+    {w:468, h:60, key:'14408c8b23478ae1fd5543b3c213e258', src:'https://bicea.org/22/14408c8b23478ae1fd5543b3c213e258'},
+    {w:300, h:250, key:'77f455a20c401f2f54d2192cd260ad46', src:'https://bicea.org/22/77f455a20c401f2f54d2192cd260ad46'},
+    {w:160, h:300, key:'317315b026a423b8f15458c1e175ef5d', src:'https://bicea.org/22/317315b026a423b8f15458c1e175ef5d'},
+    {w:160, h:600, key:'d2a9028c3fd5676727d0176b1a1fc335', src:'https://bicea.org/22/d2a9028c3fd5676727d0176b1a1fc335'},
+    {w:320, h:50, key:'a36ae656b7588f737dc6f92854663282', src:'https://bicea.org/22/a36ae656b7588f737dc6f92854663282'},
+    {w:728, h:90, key:'1c983c354cb04f58924e5c188ca763d8', src:'https://bicea.org/22/1c983c354cb04f58924e5c188ca763d8'}
+  ]
+};
+
+/* ── ভাষা (১০টা) ── */
+var I18N = {
+  en:{t:'CPAGrip Offers',s:'Complete offers — money is added to your EARNOVA balance automatically.',l:'Loading offers…',a:'Please open this page from the EARNOVA app.',n:'Offers can take a little while to complete. Keep VPN / Proxy off.',ft:'No offers right now',fs:'Tap a card below. If offers become available they will appear here automatically.',c1:'Sponsored link',c2:'Sponsored link',tap:'Tap to open'},
+  bn:{t:'CPAGrip অফার',s:'অফার সম্পন্ন করুন — টাকা আপনার EARNOVA ব্যালেন্সে নিজে থেকেই যোগ হবে।',l:'অফার লোড হচ্ছে…',a:'অনুগ্রহ করে EARNOVA অ্যাপ থেকে এই পেজ খুলুন।',n:'অফার সম্পূর্ণ হতে কিছুক্ষণ লাগতে পারে। VPN বা Proxy বন্ধ রাখুন।',ft:'এখন কোনো অফার নেই',fs:'নিচের কার্ডে চাপুন। অফার এলে এখানে নিজে থেকেই দেখাবে।',c1:'স্পন্সরড লিংক',c2:'স্পন্সরড লিংক',tap:'খুলতে চাপুন'},
+  ur:{t:'CPAGrip آفرز',s:'آفرز مکمل کریں — رقم خود بخود آپ کے EARNOVA بیلنس میں شامل ہو جائے گی۔',l:'آفرز لوڈ ہو رہے ہیں…',a:'براہ کرم یہ صفحہ EARNOVA ایپ سے کھولیں۔',n:'آفر مکمل ہونے میں کچھ وقت لگ سکتا ہے۔ VPN / Proxy بند رکھیں۔',ft:'ابھی کوئی آفر نہیں',fs:'نیچے کارڈ پر ٹیپ کریں۔ آفر آنے پر یہاں خود بخود نظر آئے گی۔',c1:'اسپانسرڈ لنک',c2:'اسپانسرڈ لنک',tap:'کھولنے کے لیے ٹیپ کریں'},
+  hi:{t:'CPAGrip ऑफ़र',s:'ऑफ़र पूरे करें — पैसे अपने आप आपके EARNOVA बैलेंस में जुड़ जाएंगे।',l:'ऑफ़र लोड हो रहे हैं…',a:'कृपया यह पेज EARNOVA ऐप से खोलें।',n:'ऑफ़र पूरा होने में थोड़ा समय लग सकता है। VPN / Proxy बंद रखें।',ft:'अभी कोई ऑफ़र नहीं',fs:'नीचे कार्ड पर टैप करें। ऑफ़र आने पर यहीं अपने आप दिखेंगे।',c1:'स्पॉन्सर्ड लिंक',c2:'स्पॉन्सर्ड लिंक',tap:'खोलने के लिए टैप करें'},
+  ar:{t:'عروض CPAGrip',s:'أكمل العروض — تُضاف الأموال إلى رصيدك في EARNOVA تلقائيًا.',l:'جارٍ تحميل العروض…',a:'يرجى فتح هذه الصفحة من تطبيق EARNOVA.',n:'قد يستغرق إكمال العروض بعض الوقت. أبقِ VPN / Proxy متوقفًا.',ft:'لا توجد عروض الآن',fs:'اضغط على البطاقة أدناه. إذا توفرت عروض ستظهر هنا تلقائيًا.',c1:'رابط ممول',c2:'رابط ممول',tap:'اضغط للفتح'},
+  fr:{t:'Offres CPAGrip',s:'Terminez les offres — l’argent est ajouté automatiquement à votre solde EARNOVA.',l:'Chargement des offres…',a:'Veuillez ouvrir cette page depuis l’application EARNOVA.',n:'Les offres peuvent mettre un peu de temps à se valider. Désactivez VPN / Proxy.',ft:'Aucune offre pour le moment',fs:'Touchez une carte ci-dessous. Les offres apparaîtront ici automatiquement.',c1:'Lien sponsorisé',c2:'Lien sponsorisé',tap:'Touchez pour ouvrir'},
+  es:{t:'Ofertas CPAGrip',s:'Completa ofertas — el dinero se añade automáticamente a tu saldo EARNOVA.',l:'Cargando ofertas…',a:'Abre esta página desde la app EARNOVA.',n:'Las ofertas pueden tardar un poco en completarse. Mantén VPN / Proxy apagado.',ft:'No hay ofertas ahora',fs:'Toca una tarjeta. Si hay ofertas aparecerán aquí automáticamente.',c1:'Enlace patrocinado',c2:'Enlace patrocinado',tap:'Toca para abrir'},
+  id:{t:'Penawaran CPAGrip',s:'Selesaikan penawaran — uang otomatis masuk ke saldo EARNOVA Anda.',l:'Memuat penawaran…',a:'Silakan buka halaman ini dari aplikasi EARNOVA.',n:'Penawaran butuh waktu untuk selesai. Matikan VPN / Proxy.',ft:'Belum ada penawaran',fs:'Ketuk kartu di bawah. Jika ada penawaran, akan muncul di sini otomatis.',c1:'Tautan bersponsor',c2:'Tautan bersponsor',tap:'Ketuk untuk membuka'},
+  tr:{t:'CPAGrip Teklifleri',s:'Teklifleri tamamlayın — para EARNOVA bakiyenize otomatik eklenir.',l:'Teklifler yükleniyor…',a:'Lütfen bu sayfayı EARNOVA uygulamasından açın.',n:'Tekliflerin tamamlanması biraz sürebilir. VPN / Proxy kapalı olsun.',ft:'Şu an teklif yok',fs:'Aşağıdaki karta dokunun. Teklif olursa burada otomatik görünür.',c1:'Sponsorlu bağlantı',c2:'Sponsorlu bağlantı',tap:'Açmak için dokunun'},
+  pt:{t:'Ofertas CPAGrip',s:'Conclua as ofertas — o dinheiro é adicionado automaticamente ao seu saldo EARNOVA.',l:'Carregando ofertas…',a:'Abra esta página pelo aplicativo EARNOVA.',n:'As ofertas podem demorar um pouco para concluir. Mantenha VPN / Proxy desligado.',ft:'Sem ofertas agora',fs:'Toque em um cartão abaixo. Se houver ofertas, elas aparecerão aqui automaticamente.',c1:'Link patrocinado',c2:'Link patrocinado',tap:'Toque para abrir'}
+};
+
+/* ── অ্যাপ থেকে আসা: subid (ইউজার ID), lang (ভাষা), theme (light/dark) ── */
+var __uid = '', __lang = 'en', __theme = 'dark';
+try {
+  var __q = new URLSearchParams(location.search);
+  __uid = (__q.get('subid') || __q.get('uid') || '').replace(/[^A-Za-z0-9_\-]/g, '').slice(0, 64);
+  var l = (__q.get('lang') || '').toLowerCase();
+  var nl = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  __lang = I18N[l] ? l : (I18N[nl] ? nl : 'en');
+  var th = (__q.get('theme') || '').toLowerCase();
+  if (th !== 'light' && th !== 'dark') th = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  __theme = th;
+} catch (e) {}
+var __de = document.documentElement;
+__de.setAttribute('data-theme', __theme);
+__de.setAttribute('lang', __lang);
+__de.setAttribute('dir', (__lang === 'ur' || __lang === 'ar') ? 'rtl' : 'ltr');
+
+/* ID থাকলেই কেবল CPAGrip স্ক্রিপ্ট চালু (ID ছাড়া অফার হলে টাকা যোগ হবে না) */
+if (__uid) {
+  document.write('<scr' + 'ipt type="text/javascript" src="https://singingfiles.com/script_include.php?id=1896627&tracking_id='
+    + encodeURIComponent(__uid) + '"></scr' + 'ipt>');
+}
+</script>
+</head>
+<body>
+  <div class="wrap" id="wrap">
+    <div class="ttl" id="ttl">🔥</div>
+    <div class="sub" id="sub"></div>
+
+    <!-- CPAGrip-এর অফার এই প্যানেলের ভেতরে এসে বসবে -->
+    <div id="cpaBox" class="pre"></div>
+
+    <!-- লোডিং / ভুল বার্তা -->
+    <div class="box" id="loadBox">
+      <div class="spin" id="spin"></div>
+      <div id="msg"></div>
+    </div>
+
+    <!-- দুটো কার্ড — অফার থাকুক বা না থাকুক সবসময় দেখাবে -->
+    <div id="fb">
+      <button class="fcard" id="card1" type="button"><span class="fl"><span id="c1"></span><small class="tapL"></small></span></button>
+      <button class="fcard" id="card2" type="button"><span class="fl"><span id="c2"></span><small class="tapL"></small></span></button>
+    </div>
+
+    <div class="note" id="note"></div>
+
+    <!-- Adsterra: native + banner -->
+    <div class="ads" id="ads"></div>
+  </div>
+
+<script>
+(function(){
+  var D = I18N[__lang];
+  var $ = function(id){ return document.getElementById(id); };
+  document.title = D.t;
+  $('ttl').textContent = '🔥 ' + D.t;
+  $('sub').textContent = D.s;
+  $('note').textContent = D.n;
+  $('c1').textContent = D.c1;  $('c2').textContent = D.c2;
+  [].forEach.call(document.querySelectorAll('.tapL'), function(e){ e.textContent = D.tap; });
+
+  var msg = $('msg');
+  if (!__uid) {
+    $('spin').style.display = 'none'; msg.className = 'err'; msg.textContent = D.a;
+    return;                       // অ্যাপ ছাড়া খুললে অফার/বিজ্ঞাপন কিছুই চালু হবে না
+  }
+  msg.textContent = D.l;
+
+  /* ── CPAGrip যা-ই body-তে বসায়, সেটা #cpaBox-এ সরিয়ে আনা ── */
+  var box = $('cpaBox'), mine = { wrap:1, SCRIPT:1, STYLE:1, LINK:1, NOSCRIPT:1 };
+  function sweep(){
+    var kids = [].slice.call(document.body.childNodes);
+    kids.forEach(function(n){
+      if (n === $('wrap')) return;
+      if (n.nodeType === 1) {
+        if (mine[n.tagName] || n.getAttribute('data-keep')) return;
+        // ভাসমান (fixed/absolute) বা লুকানো উপাদান = বিজ্ঞাপন (Social Bar, Popunder সহায়ক) → সরাবো না
+        var cs = window.getComputedStyle(n);
+        if (cs.display === 'none' || (cs.position !== 'static' && cs.position !== 'relative')) return;
+        box.appendChild(n);
+      } else if (n.nodeType === 3 && n.textContent.trim()) {
+        box.appendChild(n);
+      }
+    });
+  }
+  function hasOffers(){
+    var h = 0; [].forEach.call(box.children, function(c){ h += c.offsetHeight || 0; });
+    return h > 60;
+  }
+  var state = 'wait';            // wait → offers | fallback  (অফার পরে এলে fallback → offers)
+  function show(which){
+    if (state === which) return; state = which;
+    if (which === 'offers') {
+      box.classList.remove('pre'); $('loadBox').hidden = true;
+    } else {
+      box.classList.add('pre'); $('loadBox').hidden = true;
+    }
+  }
+  function check(){
+    sweep();
+    if (hasOffers()) show('offers');
+  }
+  try { new MutationObserver(check).observe(document.body, {childList:true}); } catch(e){}
+  try { new MutationObserver(function(){ if (hasOffers()) show('offers'); }).observe(box, {childList:true, subtree:true}); } catch(e){}
+  check(); document.addEventListener('DOMContentLoaded', check);
+  setInterval(check, 700);
+  setTimeout(function(){ if (state === 'wait') show('fallback'); }, CFG.waitMs);   // ১০ সেকেন্ডে অফার না এলে শুধু লোডিং বার্তা সরে যায় (কার্ড সবসময়ই আছে)
+
+  /* ── কার্ড: ছবি থাকলে ছবি, না থাকলে গ্রেডিয়েন্ট ── */
+  function skin(id, file){
+    var im = new Image();
+    im.onload = function(){ $(id).style.backgroundImage = 'url(' + file + ')'; };
+    im.src = file;
+  }
+  skin('card1', 'ad-box-1.png'); skin('card2', 'ad-box-2.png');
+  function link(id, url){
+    if (!url) { $(id).hidden = true; return; }
+    $(id).onclick = function(){ window.open(url, '_blank', 'noopener'); };   // প্রতিবার চাপলে নতুন করে খোলে
+  }
+  link('card1', CFG.smartlink1); link('card2', CFG.smartlink2);
+
+  /* ── Adsterra ── */
+  function addScript(src, keep){
+    if (!src) return;
+    var s = document.createElement('script'); s.async = true; s.src = src;
+    if (keep) s.setAttribute('data-keep', '1');
+    document.body.appendChild(s);
+  }
+  // পপআন্ডার: প্রথম ক্লিকে একবার; তারপর CFG.popunderCooldownMin মিনিট পর্যন্ত স্ক্রিপ্টই লোড হবে না
+  (function(){
+    var KEY = 'ez_pop_last', gap = (CFG.popunderCooldownMin || 20) * 60000, ok = true;
+    try { var last = +localStorage.getItem(KEY) || 0; if (Date.now() - last < gap) ok = false; } catch (e) {}
+    if (!ok) return;
+    addScript(CFG.popunderSrc);
+    var mark = function(){ try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
+    document.addEventListener('click', mark, {capture:true, once:true});   // প্রথম ক্লিক = popunder দেখানো ধরা হয়
+  })();
+  addScript(CFG.socialBarSrc);      // সোশ্যাল বার
+  var ads = $('ads');
+  if (CFG.nativeSrc && CFG.nativeId) {
+    var nd = document.createElement('div'); nd.id = CFG.nativeId; ads.appendChild(nd);
+    var ns = document.createElement('script'); ns.async = true; ns.setAttribute('data-cfasync', 'false'); ns.src = CFG.nativeSrc;
+    ads.appendChild(ns);
+  }
+  var vw = Math.min(window.innerWidth || 360, 560) - 8;
+  (CFG.banners || []).forEach(function(b){
+    if (!b || !b.src || !b.w || !b.h) return;
+    var sc = b.w > vw ? vw / b.w : 1;   // পর্দার চেয়ে চওড়া ব্যানার (468/728) ছোট করে পর্দায় মানিয়ে নেওয়া
+    var f = document.createElement('iframe');
+    f.width = b.w; f.height = b.h; f.setAttribute('scrolling', 'no'); f.setAttribute('loading', 'lazy');
+    f.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin');
+    f.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent}</style></head><body>'
+      + '<scr' + 'ipt>atOptions={"key":"' + String(b.key || '').replace(/[^A-Za-z0-9]/g, '') + '","format":"iframe","height":' + (+b.h) + ',"width":' + (+b.w) + ',"params":{}};</scr' + 'ipt>'
+      + '<scr' + 'ipt src="' + String(b.src).replace(/"/g, '') + '"></scr' + 'ipt></body></html>';
+    if (sc < 1) {
+      var w = document.createElement('div');
+      w.style.cssText = 'width:' + Math.floor(b.w * sc) + 'px;height:' + Math.floor(b.h * sc) + 'px;overflow:hidden';
+      f.style.cssText = 'transform:scale(' + sc + ');transform-origin:0 0;max-width:none';
+      w.appendChild(f); ads.appendChild(w);
+    } else { ads.appendChild(f); }
+  });
+})();
+</script>
+</body>
+</html>
